@@ -1,0 +1,217 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+ShopKart | Product Details
+{% endblock title %}
+
+{% block content %}
+
+<section class="bg-light py-4 my-5" style="min-height:600px;">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-12">
+                <h4 class="mb-3">{{ products.name }} Details</h4>
+                <hr style="border-color:#b8bfc2;">
+
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'home' %}">Home</a>
+                        </li>
+
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'collections' products.category.name %}">
+                                {{ products.category.name }}
+                            </a>
+                        </li>
+
+                        <li class="breadcrumb-item active">
+                            {{ products.name }}
+                        </li>
+                    </ol>
+                </nav>
+
+                {% include 'shop/inc/message.html' %}
+            </div>
+
+            <div class="col-md-4">
+                <div class="pic-box">
+
+                    {% if products.trending %}
+                    <div class="hot">HOT</div>
+                    {% endif %}
+
+                    {% if products.product_image %}
+                    <img src="{{ products.product_image.url }}"
+                         class="img-fluid"
+                         alt="{{ products.name }}">
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <div class="col-md-8">
+
+                <h5 class="text-success">{{ products.name }}</h5>
+                <p>{{ products.vendor }}</p>
+                <p>{{ products.description }}</p>
+
+                <h6 class="my-2">
+                    Current Price:
+                    Rs.{{ products.selling_price | stringformat:'d' }}
+                </h6>
+
+                <h6 class="my-2">
+                    Original Price:
+                    <s>Rs.{{ products.original_price | stringformat:'d' }}</s>
+                </h6>
+
+                <div class="my-3">
+
+                    {% if products.quantity > 0 %}
+
+                    <input type="hidden" value="{{ products.id }}" id="pid">
+
+                    <p>
+                        <div class="input-group" style="width:150px">
+
+                            <button type="button"
+                                    class="input-group-text bg-success text-light"
+                                    id="btnMinus">
+                                <i class="fa fa-minus"></i>
+                            </button>
+
+                            <input type="text"
+                                   name="qty"
+                                   id="txtQty"
+                                   value="1"
+                                   class="form-control text-center">
+
+                            <button type="button"
+                                    class="input-group-text bg-success text-light"
+                                    id="btnPlus">
+                                <i class="fa fa-plus"></i>
+                            </button>
+
+                        </div>
+                    </p>
+
+                    <button type="button" class="btn btn-primary" id="btnCart">
+                        <i class="fa fa-shopping-cart"></i> Add to Cart
+                    </button>
+
+                    {% else %}
+
+                    <button type="button" class="btn btn-secondary" disabled>
+                        Out of Stock
+                    </button>
+
+                    {% endif %}
+
+                    <button type="button" class="btn btn-danger" id="btnFav">
+                        <i class="fa fa-heart"></i> Add to Favourite
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const btnPlus = document.getElementById("btnPlus");
+    const btnMinus = document.getElementById("btnMinus");
+    const txtQty = document.getElementById("txtQty");
+    const pid = document.getElementById("pid");
+    const btnCart = document.getElementById("btnCart");
+    const btnFav = document.getElementById("btnFav");
+
+    if (btnPlus) {
+        btnPlus.addEventListener("click", function() {
+            let qty = parseInt(txtQty.value, 10);
+            qty = isNaN(qty) ? 0 : qty;
+
+            if (qty < 10) {
+                qty++;
+                txtQty.value = qty;
+            }
+        });
+    }
+
+    if (btnMinus) {
+        btnMinus.addEventListener("click", function() {
+            let qty = parseInt(txtQty.value, 10);
+            qty = isNaN(qty) ? 0 : qty;
+
+            if (qty > 1) {
+                qty--;
+                txtQty.value = qty;
+            }
+        });
+    }
+
+    if (btnCart) {
+        btnCart.addEventListener("click", function() {
+
+            let qty = parseInt(txtQty.value, 10);
+
+            if (isNaN(qty) || qty <= 0) {
+                alert("Please Enter The Quantity");
+                return;
+            }
+
+            let postObj = {
+                'product_qty': qty,
+                'pid': pid.value
+            };
+
+            fetch("/addtocart", {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify(postObj)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data['status']);
+            });
+        });
+    }
+
+    btnFav.addEventListener("click", function() {
+
+        let postObj = {
+            'pid': pid ? pid.value : '{{ products.id }}'
+        };
+
+        fetch("/fav", {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify(postObj)
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert(data['status']);
+        });
+    });
+
+});
+</script>
+
+{% endblock content %}

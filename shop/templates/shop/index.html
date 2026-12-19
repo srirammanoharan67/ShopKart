@@ -1,0 +1,63 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+ShopKart | Home
+{% endblock title %}
+
+{% block content %}
+
+{% include 'shop/inc/slider.html' %}
+
+<section class="bg-light py-4 my-5">
+    <div class="container">
+        <h4 class="mb-3">Trending Products</h4>
+        <hr>
+
+        <div class="row">
+
+            {% for item in products %}
+
+            <div class="col-md-4 col-lg-3">
+                <div class="card my-3">
+
+                    {% if item.product_image %}
+                    <img src="{{ item.product_image.url }}"
+                         class="card-img-top"
+                         alt="{{ item.name }}">
+                    {% endif %}
+
+                    <a href="{% url 'product_details' item.category.name item.name %}">
+                        <div class="card-body">
+
+                            <h5 class="card-title text-primary">
+                                {{ item.name }}
+                            </h5>
+
+                            <p class="card-text">
+                                <span class="old_price">
+                                    <s>Rs.{{ item.original_price | stringformat:'d' }}</s>
+                                </span>
+
+                                <span class="new_price">
+                                    Rs.{{ item.selling_price | stringformat:'d' }}
+                                </span>
+                            </p>
+
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+            {% empty %}
+
+            <p>No trending products available.</p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
+

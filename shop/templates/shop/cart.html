@@ -1,0 +1,75 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+Cart | ShopKart
+{% endblock title %}
+
+{% block content %}
+<section class="bg-light py-5 my-4" style="min-height:600px;">
+    <div class="container">
+        <h3 class="mb-4">My Shopping Cart</h3>
+        <hr>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover bg-white text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in cart %}
+                    <tr>
+                        <td>
+                            {% if item.product.product_image %}
+                            <img src="{{ item.product.product_image.url }}" width="75" height="75" style="object-fit:contain;">
+                            {% endif %}
+                        </td>
+                        <td>{{ item.product.name }}</td>
+                        <td>Rs. {{ item.product.selling_price|floatformat:0 }}</td>
+                        <td>{{ item.product_qty }}</td>
+                        <td class="amt">{{ item.total_cost }}</td>
+                        <td>
+                            <a href="{% url 'remove_cart' item.id %}"
+                               onclick="return confirm('Remove this product?')"
+                               class="btn btn-danger btn-sm">
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="py-4">
+                            Your cart is empty.
+                            <a href="{% url 'collections' %}">Continue Shopping</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if cart %}
+        <div class="text-end">
+            <h5>Total Amount: Rs. <span id="net">0</span></h5>
+            <button class="btn btn-primary" disabled>Checkout</button>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+    const amounts = document.querySelectorAll('.amt');
+
+    const total = Array.from(amounts).reduce((sum, item) => {
+        return sum + Number(item.textContent);
+    }, 0);
+
+    document.getElementById('net').textContent = total;
+</script>
+{% endblock content %}
