@@ -1,0 +1,107 @@
+[
+{
+  "model": "shop.catagory",
+  "pk": 1,
+  "fields": {
+    "name": "Electronics",
+    "image": "uploads/20261215050601elecronics.jpg",
+    "description": "Electronic products",
+    "status": false,
+    "created_at": "2026-12-10T17:18:43.670Z"
+  }
+},
+{
+  "model": "shop.catagory",
+  "pk": 2,
+  "fields": {
+    "name": "Groceries",
+    "image": "uploads/20261214214256groceries.jpg",
+    "description": "Grocery Products",
+    "status": false,
+    "created_at": "2026-12-14T15:53:18.640Z"
+  }
+},
+{
+  "model": "shop.catagory",
+  "pk": 3,
+  "fields": {
+    "name": "Cloths",
+    "image": "uploads/20261214212835cloths.png",
+    "description": "Clothing products",
+    "status": false,
+    "created_at": "2026-12-14T15:56:30.923Z"
+  }
+},
+{
+  "model": "shop.catagory",
+  "pk": 4,
+  "fields": {
+    "name": "Toys",
+    "image": "uploads/20261214213703toys.jpg",
+    "description": "All toys",
+    "status": false,
+    "created_at": "2026-12-14T16:07:03.599Z"
+  }
+},
+{
+  "model": "shop.catagory",
+  "pk": 5,
+  "fields": {
+    "name": "Sports",
+    "image": "uploads/20261214214158sports.jpg",
+    "description": "All Sports Products",
+    "status": false,
+    "created_at": "2026-12-14T16:11:58.882Z"
+  }
+},
+{
+  "model": "shop.catagory",
+  "pk": 6,
+  "fields": {
+    "name": "Books",
+    "image": "uploads/20261214215218books.jpg",
+    "description": "All kind of books",
+    "status": false,
+    "created_at": "2026-12-14T16:18:39.386Z"
+  }
+},
+{
+  "model": "shop.catagory",
+  "pk": 7,
+  "fields": {
+    "name": "MakeUp",
+    "image": "uploads/20261214215642makeup.jpg",
+    "description": "All Makeup Items",
+    "status": false,
+    "created_at": "2026-12-14T16:24:39.982Z"
+  }
+},
+{
+  "model": "shop.catagory",
+  "pk": 8,
+  "fields": {
+    "name": "Dry Fruits",
+    "image": "uploads/20261214220026dryfruits.jpg",
+    "description": "All Dry Fruits",
+    "status": false,
+    "created_at": "2026-12-14T16:27:49.042Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Wireless Mouse",
+    "vendor": "Logitech",
+    "product_image": "uploads/20261210225705wireless_mouse.jpg",
+    "quantity": 10,
+    "original_price": 1000.0,
+    "selling_price": 799.0,
+    "description": "Wireless optical mouse",
+    "status": false,
+    "trending": true,
+    "created_at": "2026-12-10T17:27:05.918Z"
+  }
+}
+]
